@@ -7,6 +7,7 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import 'auth/push_token_manager.dart';
+import 'intro/intro_gate.dart';
 import 'routing/router.dart';
 import 'theme/app_theme.dart';
 import 'theme/theme.dart';
@@ -51,6 +52,7 @@ class CallingCardApp extends HookConsumerWidget {
       darkTheme: AppTheme.darkTheme,
       themeMode: themeMode,
       routerConfig: router,
+      builder: (context, child) => IntroGate(child: child ?? const SizedBox.shrink()),
       debugShowCheckedModeBanner: false,
     );
   }
